@@ -1,6 +1,6 @@
 # Next.js 16 Template
 
-A modern web application template built with Next.js 16, Better Auth for authentication, Drizzle ORM (PostgreSQL), Husky for git hooks, and Commitlint for enforcing conventional commits.
+A modern web application template built with Next.js 16, Better Auth for authentication, and Drizzle ORM (PostgreSQL). Quality checks run in GitHub Actions on every pull request.
 
 ## Tech Stack
 
@@ -12,8 +12,7 @@ A modern web application template built with Next.js 16, Better Auth for authent
 - **TypeScript**: Type-safe JavaScript
 - **OXLint / OXFmt**: Fast Rust-based linter and formatter
 - **Vitest**: Fast unit test framework with great DX
-- **Husky**: Git hooks for code quality
-- **Commitlint**: Enforces conventional commit message standards
+- **GitHub Actions**: Lint, format, typecheck, test, build and PR-title checks on every pull request
 
 ## Getting Started
 
@@ -148,8 +147,7 @@ The project includes the following tables:
 
 - **OXLint**: Fast Rust-based linter (`pnpm lint`)
 - **OXFmt**: Fast Rust-based formatter (`pnpm fmt`)
-- **Husky**: Pre-commit hooks for linting and formatting
-- **Commitlint**: Use `pnpm commit` for conventional commit messages
+- **CI**: Every pull request runs lint, format check, typecheck, tests and build. The PR title must follow [Conventional Commits](https://www.conventionalcommits.org/) (e.g. `feat(auth): add magic link login`) because it becomes the squash commit on `main`. There are no local git hooks.
 
 ### Testing
 
@@ -165,11 +163,11 @@ The project includes the following tables:
 - `pnpm start` — Start production server
 - `pnpm lint` — Run OXLint
 - `pnpm fmt` — Run OXFmt formatter
+- `pnpm fmt:check` — Check formatting without writing
+- `pnpm typecheck` — Type-check with `tsc --noEmit`
 - `pnpm test` — Run Vitest tests
 - `pnpm test:watch` — Run Vitest in watch mode
 - `pnpm test:coverage` — Generate test coverage report
-- `pnpm commit` — Start Commitlint CLI for conventional commits
-- `pnpm prepare` — Set up Husky git hooks
 - `pnpm clean` — Remove `.next` folder and prune the pnpm store
 - `pnpm db:types` — Generate TypeScript types from the database schema
 - `pnpm db:generate` — Generate database schema
@@ -183,7 +181,7 @@ The project includes the following tables:
 - [Documentation index](docs/README.md)
 - [Architecture](docs/ARCHITECTURE.md) — layers, request flow, data model
 - [Engineering](docs/ENGINEERING.md) — setup, conventions, adding a feature
-- [Operations](docs/OPERATIONS.md) — environment variables, hooks, CI/CD
+- [Operations](docs/OPERATIONS.md) — environment variables, CI/CD
 - [User guide](docs/USER.md) — end-client getting started, tasks, FAQ
 - [Architecture decisions](docs/adr/)
 
@@ -191,6 +189,6 @@ The project includes the following tables:
 
 1. Fork the repo
 2. Create your feature branch (`git checkout -b feature/fooBar`)
-3. Commit with `pnpm commit`
+3. Commit your changes
 4. Push to the branch (`git push origin feature/fooBar`)
-5. Open a pull request
+5. Open a pull request with a Conventional Commit title (e.g. `feat(auth): …`)

@@ -17,13 +17,13 @@ jobs:
     uses: ./.github/workflows/setup-project.yml
     with:
       name: lint
-      command: pnpm lint && pnpm exec oxfmt --check
+      command: pnpm lint && pnpm fmt:check
 
   typecheck:
     uses: ./.github/workflows/setup-project.yml
     with:
       name: typecheck
-      command: pnpm exec tsc --noEmit
+      command: pnpm typecheck
 
   test:
     uses: ./.github/workflows/setup-project.yml
