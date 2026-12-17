@@ -4,7 +4,7 @@ A modern web application template built with Next.js 16, Better Auth for authent
 
 ## Tech Stack
 
-- **Next.js**: React framework with Turbopack for blazing fast builds
+- **Next.js**: React framework with Turbopack and Cache Components enabled
 - **React**: Latest React with improved performance
 - **Better Auth**: Modern authentication library with email/password support
 - **Drizzle ORM**: Lightweight, type-safe ORM for PostgreSQL
@@ -164,7 +164,7 @@ The project includes the following tables:
 - `pnpm lint` — Run OXLint
 - `pnpm fmt` — Run OXFmt formatter
 - `pnpm fmt:check` — Check formatting without writing
-- `pnpm typecheck` — Type-check with `tsc --noEmit`
+- `pnpm typecheck` — Generate route types (`next typegen`) and type-check with `tsc --noEmit`
 - `pnpm test` — Run Vitest tests
 - `pnpm test:watch` — Run Vitest in watch mode
 - `pnpm test:coverage` — Generate test coverage report
