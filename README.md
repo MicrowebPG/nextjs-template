@@ -12,7 +12,7 @@ A modern web application template built with Next.js 16, Better Auth for authent
 - **TypeScript**
 - **OXLint / OXFmt**: linting and formatting
 - **Vitest**: unit tests
-- **GitHub Actions**: lint, format, typecheck, test, build and PR-title checks on every PR
+- **GitHub Actions**: lint, format, typecheck, test, and build checks on every PR
 
 ## Getting started
 
@@ -131,7 +131,7 @@ The project includes the following tables:
 
 ## Code quality & testing
 
-Every pull request runs lint, format check, typecheck, tests and build in CI. The PR title must follow [Conventional Commits](https://www.conventionalcommits.org/) (e.g. `feat(auth): add magic link login`) because it becomes the squash commit on `main`. There are no local git hooks.
+Every pull request runs lint, format check, typecheck, tests and build in CI. There are no local git hooks.
 
 ## Scripts
 
