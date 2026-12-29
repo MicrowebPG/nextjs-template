@@ -1,4 +1,6 @@
 allowBuilds:
   esbuild: true
+  sharp: false
+  unrs-resolver: false
 overrides:
   'esbuild': '>=0.25.0'

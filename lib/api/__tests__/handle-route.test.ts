@@ -1,3 +1,4 @@
+import { notFound } from 'next/navigation';
 import { NextResponse } from 'next/server';
 // @vitest-environment node
 import { AppErrors } from '@/lib/errors/app-error';
@@ -20,6 +21,12 @@ describe('withErrorHandling', () => {
 
     expect(response.status).toBe(404);
     expect(await response.json()).toEqual({ message: 'Post not found' });
+  });
+
+  it('rethrows Next.js control-flow errors instead of returning a 500', async () => {
+    const handler = async () => notFound();
+
+    await expect(withErrorHandling(handler)()).rejects.toThrow();
   });
 
   it('hides unexpected errors behind a generic 500 and logs them', async () => {

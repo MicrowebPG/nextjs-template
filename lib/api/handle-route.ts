@@ -1,3 +1,4 @@
+import { unstable_rethrow } from 'next/navigation';
 import { NextResponse } from 'next/server';
 import { AppError } from '@/lib/errors/app-error';
 
@@ -10,6 +11,8 @@ export function withErrorHandling<Args extends unknown[]>(
     try {
       return await handler(...args);
     } catch (error) {
+      unstable_rethrow(error);
+
       if (error instanceof AppError) {
         return NextResponse.json({ message: error.message }, { status: error.status });
       }
